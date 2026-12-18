@@ -1,0 +1,64 @@
+{
+  "splits": {
+    "train": {
+      "clips": 1788,
+      "positive": 235,
+      "positive_fraction": 0.13143176733780762
+    },
+    "validation": {
+      "clips": 600,
+      "positive": 71,
+      "positive_fraction": 0.11833333333333333
+    },
+    "test": {
+      "clips": 600,
+      "positive": 85,
+      "positive_fraction": 0.14166666666666666
+    }
+  },
+  "average_precision": {
+    "morphology": {
+      "validation_ap": 0.1131354172667366,
+      "test_ap": 0.11145529283726016,
+      "test_ap_by_movie": {
+        "Pos16_7": 0.11145529283726016
+      }
+    },
+    "ordered": {
+      "validation_ap": 0.24017271500312692,
+      "test_ap": 0.32557492458486315,
+      "test_ap_by_movie": {
+        "Pos16_7": 0.32557492458486315
+      }
+    },
+    "shuffled": {
+      "validation_ap": 0.26906234017820074,
+      "test_ap": 0.35970671715490554,
+      "test_ap_by_movie": {
+        "Pos16_7": 0.35970671715490554
+      }
+    },
+    "last_frame": {
+      "validation_ap": 0.20188502718524692,
+      "test_ap": 0.2917376758095035,
+      "test_ap_by_movie": {
+        "Pos16_7": 0.2917376758095035
+      }
+    }
+  },
+  "settings": {
+    "dataset": "10.5281/zenodo.6078462",
+    "checkpoint": "MCG-NJU/videomae-base",
+    "device": "cpu",
+    "seed": 41,
+    "frames": 8,
+    "image_size": 112,
+    "horizon_minutes": 15,
+    "morphology_features": [
+      "outline_area",
+      "outline_radius",
+      "area_change",
+      "radius_change"
+    ]
+  }
+}

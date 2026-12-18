@@ -1,0 +1,162 @@
+{
+  "dataset": {
+    "name": "DetecDiv",
+    "doi": "10.5281/zenodo.6078462",
+    "archive_md5": "66cfd66c1ac4e31112efb102df6f4f65"
+  },
+  "target": "Next annotated generation boundary (large-budded to unbudded or small-budded)",
+  "frame_interval_minutes": 5,
+  "horizon_frames": 3,
+  "input_frames": 8,
+  "sampling": {
+    "method": "Uniform without replacement within each track",
+    "clips_per_track": 12,
+    "seed": 41
+  },
+  "positions": {
+    "Pos16_7": {
+      "split": "test",
+      "tracks": 50,
+      "tracks_with_clips": 50,
+      "frames": 44205,
+      "observed_frames": 27448,
+      "annotated_events": 1182,
+      "eligible": 26948,
+      "eligible_positive": 3492,
+      "eligible_events": 1168,
+      "sampled": 600,
+      "sampled_positive": 85,
+      "sampled_events": 84
+    },
+    "Pos0_1": {
+      "split": "train",
+      "tracks": 39,
+      "tracks_with_clips": 39,
+      "frames": 29718,
+      "observed_frames": 16440,
+      "annotated_events": 800,
+      "eligible": 16050,
+      "eligible_positive": 2367,
+      "eligible_events": 790,
+      "sampled": 468,
+      "sampled_positive": 82,
+      "sampled_events": 79
+    },
+    "Pos20_6": {
+      "split": "train",
+      "tracks": 36,
+      "tracks_with_clips": 36,
+      "frames": 29281,
+      "observed_frames": 20345,
+      "annotated_events": 773,
+      "eligible": 19985,
+      "eligible_positive": 2280,
+      "eligible_events": 764,
+      "sampled": 432,
+      "sampled_positive": 68,
+      "sampled_events": 66
+    },
+    "Pos3_3": {
+      "split": "validation",
+      "tracks": 50,
+      "tracks_with_clips": 50,
+      "frames": 48278,
+      "observed_frames": 35202,
+      "annotated_events": 1372,
+      "eligible": 34702,
+      "eligible_positive": 4079,
+      "eligible_events": 1361,
+      "sampled": 600,
+      "sampled_positive": 71,
+      "sampled_events": 70
+    },
+    "Pos7_2": {
+      "split": "train",
+      "tracks": 34,
+      "tracks_with_clips": 34,
+      "frames": 31993,
+      "observed_frames": 22015,
+      "annotated_events": 645,
+      "eligible": 21675,
+      "eligible_positive": 1918,
+      "eligible_events": 640,
+      "sampled": 408,
+      "sampled_positive": 35,
+      "sampled_events": 35
+    },
+    "Pos8_4": {
+      "split": "train",
+      "tracks": 20,
+      "tracks_with_clips": 20,
+      "frames": 18835,
+      "observed_frames": 11218,
+      "annotated_events": 485,
+      "eligible": 11018,
+      "eligible_positive": 1440,
+      "eligible_events": 480,
+      "sampled": 240,
+      "sampled_positive": 28,
+      "sampled_events": 28
+    },
+    "Pos9_5": {
+      "split": "train",
+      "tracks": 21,
+      "tracks_with_clips": 20,
+      "frames": 19858,
+      "observed_frames": 12719,
+      "annotated_events": 401,
+      "eligible": 12519,
+      "eligible_positive": 1193,
+      "eligible_events": 398,
+      "sampled": 240,
+      "sampled_positive": 22,
+      "sampled_events": 21
+    }
+  },
+  "split_coverage": {
+    "train": {
+      "tracks": 150,
+      "tracks_with_clips": 149,
+      "frames": 129685,
+      "observed_frames": 82737,
+      "annotated_events": 3104,
+      "eligible": 81247,
+      "eligible_positive": 9198,
+      "eligible_events": 3072,
+      "sampled": 1788,
+      "sampled_positive": 235,
+      "sampled_events": 229
+    },
+    "validation": {
+      "tracks": 50,
+      "tracks_with_clips": 50,
+      "frames": 48278,
+      "observed_frames": 35202,
+      "annotated_events": 1372,
+      "eligible": 34702,
+      "eligible_positive": 4079,
+      "eligible_events": 1361,
+      "sampled": 600,
+      "sampled_positive": 71,
+      "sampled_events": 70
+    },
+    "test": {
+      "tracks": 50,
+      "tracks_with_clips": 50,
+      "frames": 44205,
+      "observed_frames": 27448,
+      "annotated_events": 1182,
+      "eligible": 26948,
+      "eligible_positive": 3492,
+      "eligible_events": 1168,
+      "sampled": 600,
+      "sampled_positive": 85,
+      "sampled_events": 84
+    }
+  },
+  "reserved_external_dataset": {
+    "lab": "Swain",
+    "doi": "10.5281/zenodo.7018296",
+    "file": "swain_div_1.zip"
+  }
+}

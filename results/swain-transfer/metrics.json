@@ -1,0 +1,494 @@
+{
+  "frame_minutes": 2.5,
+  "history_minutes": 35.0,
+  "horizon_minutes": 15.0,
+  "epochs_per_fold": 5,
+  "window_training_max_windows_per_cell_per_epoch": 48,
+  "event_training": "Each event contributes one loss from its preceding windows, paired with four no-event windows from the same cell.",
+  "folds": {
+    "raw_pos001_1": {
+      "training_windows_available": 7173,
+      "reference_windows": 2199,
+      "test_windows": 5332,
+      "training_cells": 42,
+      "reference_cells": 13,
+      "test_cells": 31,
+      "models": {
+        "frozen": {
+          "average_precision": 0.19820187325236474,
+          "cutoffs": {
+            "matched": 0.731971263885498,
+            "reference": 0.7398682236671449
+          }
+        },
+        "adapted_5min": {
+          "average_precision": 0.23254440398832452,
+          "cutoffs": {
+            "matched": 0.5629337430000305,
+            "reference": 0.5602048039436341
+          }
+        },
+        "adapted_native": {
+          "average_precision": 0.2327047840307211,
+          "cutoffs": {
+            "matched": 0.5631210207939148,
+            "reference": 0.559962034225464
+          }
+        },
+        "adapted_event": {
+          "average_precision": 0.24697576461797477,
+          "cutoffs": {
+            "matched": 0.7999919652938843,
+            "reference": 0.8229184150695802
+          }
+        }
+      },
+      "matched_10_percent_false_alarm": {
+        "frozen": {
+          "windows": 5332,
+          "cell_tracks": 31,
+          "tp": 98,
+          "fp": 433,
+          "fn": 895,
+          "tn": 3906,
+          "accuracy": 0.7509377344336085,
+          "never_alert_accuracy": 0.8137659414853713,
+          "precision": 0.18455743879472694,
+          "recall": 0.0986908358509567,
+          "false_positive_rate": 0.09979257893523853,
+          "prevalence": 0.18623405851462865,
+          "sampled_events": 171,
+          "sampled_events_caught": 62,
+          "median_warning_minutes": 12.5
+        },
+        "adapted_5min": {
+          "windows": 5332,
+          "cell_tracks": 31,
+          "tp": 146,
+          "fp": 433,
+          "fn": 847,
+          "tn": 3906,
+          "accuracy": 0.759939984996249,
+          "never_alert_accuracy": 0.8137659414853713,
+          "precision": 0.25215889464594127,
+          "recall": 0.1470292044310171,
+          "false_positive_rate": 0.09979257893523853,
+          "prevalence": 0.18623405851462865,
+          "sampled_events": 171,
+          "sampled_events_caught": 59,
+          "median_warning_minutes": 12.5
+        },
+        "adapted_native": {
+          "windows": 5332,
+          "cell_tracks": 31,
+          "tp": 145,
+          "fp": 433,
+          "fn": 848,
+          "tn": 3906,
+          "accuracy": 0.7597524381095274,
+          "never_alert_accuracy": 0.8137659414853713,
+          "precision": 0.2508650519031142,
+          "recall": 0.14602215508559918,
+          "false_positive_rate": 0.09979257893523853,
+          "prevalence": 0.18623405851462865,
+          "sampled_events": 171,
+          "sampled_events_caught": 59,
+          "median_warning_minutes": 12.5
+        },
+        "adapted_event": {
+          "windows": 5332,
+          "cell_tracks": 31,
+          "tp": 176,
+          "fp": 433,
+          "fn": 817,
+          "tn": 3906,
+          "accuracy": 0.7655663915978995,
+          "never_alert_accuracy": 0.8137659414853713,
+          "precision": 0.2889983579638752,
+          "recall": 0.1772406847935549,
+          "false_positive_rate": 0.09979257893523853,
+          "prevalence": 0.18623405851462865,
+          "sampled_events": 171,
+          "sampled_events_caught": 81,
+          "median_warning_minutes": 12.5
+        }
+      }
+    },
+    "raw_pos002_2": {
+      "training_windows_available": 8205,
+      "reference_windows": 2543,
+      "test_windows": 3956,
+      "training_cells": 48,
+      "reference_cells": 15,
+      "test_cells": 23,
+      "models": {
+        "frozen": {
+          "average_precision": 0.177191503985705,
+          "cutoffs": {
+            "matched": 0.726739764213562,
+            "reference": 0.743017613887787
+          }
+        },
+        "adapted_5min": {
+          "average_precision": 0.2132965890397607,
+          "cutoffs": {
+            "matched": 0.5620560646057129,
+            "reference": 0.5694722533226014
+          }
+        },
+        "adapted_native": {
+          "average_precision": 0.21356931298544507,
+          "cutoffs": {
+            "matched": 0.5622494220733643,
+            "reference": 0.5696763992309571
+          }
+        },
+        "adapted_event": {
+          "average_precision": 0.193716778898119,
+          "cutoffs": {
+            "matched": 0.8224254250526428,
+            "reference": 0.8224369287490846
+          }
+        }
+      },
+      "matched_10_percent_false_alarm": {
+        "frozen": {
+          "windows": 3956,
+          "cell_tracks": 23,
+          "tp": 70,
+          "fp": 322,
+          "fn": 664,
+          "tn": 2900,
+          "accuracy": 0.7507583417593529,
+          "never_alert_accuracy": 0.8144590495449949,
+          "precision": 0.17857142857142858,
+          "recall": 0.09536784741144415,
+          "false_positive_rate": 0.09993792675356922,
+          "prevalence": 0.18554095045500504,
+          "sampled_events": 125,
+          "sampled_events_caught": 47,
+          "median_warning_minutes": 12.5
+        },
+        "adapted_5min": {
+          "windows": 3956,
+          "cell_tracks": 23,
+          "tp": 87,
+          "fp": 322,
+          "fn": 647,
+          "tn": 2900,
+          "accuracy": 0.7550556117290192,
+          "never_alert_accuracy": 0.8144590495449949,
+          "precision": 0.21271393643031786,
+          "recall": 0.11852861035422343,
+          "false_positive_rate": 0.09993792675356922,
+          "prevalence": 0.18554095045500504,
+          "sampled_events": 125,
+          "sampled_events_caught": 42,
+          "median_warning_minutes": 13.75
+        },
+        "adapted_native": {
+          "windows": 3956,
+          "cell_tracks": 23,
+          "tp": 86,
+          "fp": 322,
+          "fn": 648,
+          "tn": 2900,
+          "accuracy": 0.7548028311425683,
+          "never_alert_accuracy": 0.8144590495449949,
+          "precision": 0.2107843137254902,
+          "recall": 0.11716621253405994,
+          "false_positive_rate": 0.09993792675356922,
+          "prevalence": 0.18554095045500504,
+          "sampled_events": 125,
+          "sampled_events_caught": 42,
+          "median_warning_minutes": 12.5
+        },
+        "adapted_event": {
+          "windows": 3956,
+          "cell_tracks": 23,
+          "tp": 76,
+          "fp": 322,
+          "fn": 658,
+          "tn": 2900,
+          "accuracy": 0.7522750252780587,
+          "never_alert_accuracy": 0.8144590495449949,
+          "precision": 0.19095477386934673,
+          "recall": 0.10354223433242507,
+          "false_positive_rate": 0.09993792675356922,
+          "prevalence": 0.18554095045500504,
+          "sampled_events": 125,
+          "sampled_events_caught": 49,
+          "median_warning_minutes": 10.0
+        }
+      }
+    },
+    "raw_pos003_3": {
+      "training_windows_available": 7224,
+      "reference_windows": 2064,
+      "test_windows": 5416,
+      "training_cells": 42,
+      "reference_cells": 12,
+      "test_cells": 32,
+      "models": {
+        "frozen": {
+          "average_precision": 0.19510909170250407,
+          "cutoffs": {
+            "matched": 0.7349036335945129,
+            "reference": 0.7308776974678041
+          }
+        },
+        "adapted_5min": {
+          "average_precision": 0.2713635249817383,
+          "cutoffs": {
+            "matched": 0.5454927086830139,
+            "reference": 0.5506984591484071
+          }
+        },
+        "adapted_native": {
+          "average_precision": 0.2713359449483475,
+          "cutoffs": {
+            "matched": 0.5461136698722839,
+            "reference": 0.5510879755020143
+          }
+        },
+        "adapted_event": {
+          "average_precision": 0.2353233263160426,
+          "cutoffs": {
+            "matched": 0.8002241849899292,
+            "reference": 0.8094770908355714
+          }
+        }
+      },
+      "matched_10_percent_false_alarm": {
+        "frozen": {
+          "windows": 5416,
+          "cell_tracks": 32,
+          "tp": 101,
+          "fp": 437,
+          "fn": 941,
+          "tn": 3937,
+          "accuracy": 0.7455686853766618,
+          "never_alert_accuracy": 0.8076070901033974,
+          "precision": 0.18773234200743494,
+          "recall": 0.09692898272552783,
+          "false_positive_rate": 0.09990855052583447,
+          "prevalence": 0.19239290989660265,
+          "sampled_events": 182,
+          "sampled_events_caught": 63,
+          "median_warning_minutes": 10.0
+        },
+        "adapted_5min": {
+          "windows": 5416,
+          "cell_tracks": 32,
+          "tp": 197,
+          "fp": 437,
+          "fn": 845,
+          "tn": 3937,
+          "accuracy": 0.7632939438700148,
+          "never_alert_accuracy": 0.8076070901033974,
+          "precision": 0.3107255520504732,
+          "recall": 0.1890595009596929,
+          "false_positive_rate": 0.09990855052583447,
+          "prevalence": 0.19239290989660265,
+          "sampled_events": 182,
+          "sampled_events_caught": 76,
+          "median_warning_minutes": 12.5
+        },
+        "adapted_native": {
+          "windows": 5416,
+          "cell_tracks": 32,
+          "tp": 194,
+          "fp": 437,
+          "fn": 848,
+          "tn": 3937,
+          "accuracy": 0.7627400295420975,
+          "never_alert_accuracy": 0.8076070901033974,
+          "precision": 0.3074484944532488,
+          "recall": 0.18618042226487524,
+          "false_positive_rate": 0.09990855052583447,
+          "prevalence": 0.19239290989660265,
+          "sampled_events": 182,
+          "sampled_events_caught": 75,
+          "median_warning_minutes": 12.5
+        },
+        "adapted_event": {
+          "windows": 5416,
+          "cell_tracks": 32,
+          "tp": 161,
+          "fp": 437,
+          "fn": 881,
+          "tn": 3937,
+          "accuracy": 0.7566469719350074,
+          "never_alert_accuracy": 0.8076070901033974,
+          "precision": 0.2692307692307692,
+          "recall": 0.15451055662188098,
+          "false_positive_rate": 0.09990855052583447,
+          "prevalence": 0.19239290989660265,
+          "sampled_events": 182,
+          "sampled_events_caught": 85,
+          "median_warning_minutes": 10.0
+        }
+      }
+    }
+  },
+  "mean_view_average_precision": {
+    "frozen": 0.19016748964685792,
+    "adapted_5min": 0.23906817266994118,
+    "adapted_native": 0.23920334732150458,
+    "adapted_event": 0.22533862327737877
+  },
+  "matched_10_percent_false_alarm": {
+    "frozen": {
+      "windows": 14704,
+      "cell_tracks": 86,
+      "tp": 269,
+      "fp": 1192,
+      "fn": 2500,
+      "tn": 10743,
+      "accuracy": 0.748911860718172,
+      "never_alert_accuracy": 0.811683895538629,
+      "precision": 0.1841204654346338,
+      "recall": 0.09714698447092814,
+      "false_positive_rate": 0.09987431922915795,
+      "prevalence": 0.18831610446137106,
+      "sampled_events": 478,
+      "sampled_events_caught": 172,
+      "median_warning_minutes": 11.25
+    },
+    "adapted_5min": {
+      "windows": 14704,
+      "cell_tracks": 86,
+      "tp": 430,
+      "fp": 1192,
+      "fn": 2339,
+      "tn": 10743,
+      "accuracy": 0.7598612622415669,
+      "never_alert_accuracy": 0.811683895538629,
+      "precision": 0.2651048088779285,
+      "recall": 0.15529071867100036,
+      "false_positive_rate": 0.09987431922915795,
+      "prevalence": 0.18831610446137106,
+      "sampled_events": 478,
+      "sampled_events_caught": 177,
+      "median_warning_minutes": 12.5
+    },
+    "adapted_native": {
+      "windows": 14704,
+      "cell_tracks": 86,
+      "tp": 425,
+      "fp": 1192,
+      "fn": 2344,
+      "tn": 10743,
+      "accuracy": 0.7595212187159956,
+      "never_alert_accuracy": 0.811683895538629,
+      "precision": 0.2628324056895485,
+      "recall": 0.15348501263994221,
+      "false_positive_rate": 0.09987431922915795,
+      "prevalence": 0.18831610446137106,
+      "sampled_events": 478,
+      "sampled_events_caught": 176,
+      "median_warning_minutes": 12.5
+    },
+    "adapted_event": {
+      "windows": 14704,
+      "cell_tracks": 86,
+      "tp": 413,
+      "fp": 1192,
+      "fn": 2356,
+      "tn": 10743,
+      "accuracy": 0.7587051142546246,
+      "never_alert_accuracy": 0.811683895538629,
+      "precision": 0.2573208722741433,
+      "recall": 0.14915131816540267,
+      "false_positive_rate": 0.09987431922915795,
+      "prevalence": 0.18831610446137106,
+      "sampled_events": 478,
+      "sampled_events_caught": 215,
+      "median_warning_minutes": 10.0
+    }
+  },
+  "unlabeled_reference_alert_budget": {
+    "frozen": {
+      "windows": 14704,
+      "cell_tracks": 86,
+      "tp": 238,
+      "fp": 1088,
+      "fn": 2531,
+      "tn": 10847,
+      "accuracy": 0.7538764961915125,
+      "never_alert_accuracy": 0.811683895538629,
+      "precision": 0.1794871794871795,
+      "recall": 0.08595160707836765,
+      "false_positive_rate": 0.09116045245077503,
+      "prevalence": 0.18831610446137106,
+      "sampled_events": 478,
+      "sampled_events_caught": 156,
+      "median_warning_minutes": 10.0
+    },
+    "adapted_5min": {
+      "windows": 14704,
+      "cell_tracks": 86,
+      "tp": 376,
+      "fp": 1028,
+      "fn": 2393,
+      "tn": 10907,
+      "accuracy": 0.767342219804135,
+      "never_alert_accuracy": 0.811683895538629,
+      "precision": 0.2678062678062678,
+      "recall": 0.13578909353557242,
+      "false_positive_rate": 0.08613322161709258,
+      "prevalence": 0.18831610446137106,
+      "sampled_events": 478,
+      "sampled_events_caught": 158,
+      "median_warning_minutes": 12.5
+    },
+    "adapted_native": {
+      "windows": 14704,
+      "cell_tracks": 86,
+      "tp": 382,
+      "fp": 1039,
+      "fn": 2387,
+      "tn": 10896,
+      "accuracy": 0.7670021762785637,
+      "never_alert_accuracy": 0.811683895538629,
+      "precision": 0.26882477128782545,
+      "recall": 0.13795594077284218,
+      "false_positive_rate": 0.0870548806032677,
+      "prevalence": 0.18831610446137106,
+      "sampled_events": 478,
+      "sampled_events_caught": 164,
+      "median_warning_minutes": 12.5
+    },
+    "adapted_event": {
+      "windows": 14704,
+      "cell_tracks": 86,
+      "tp": 378,
+      "fp": 1102,
+      "fn": 2391,
+      "tn": 10833,
+      "accuracy": 0.7624455930359086,
+      "never_alert_accuracy": 0.811683895538629,
+      "precision": 0.2554054054054054,
+      "recall": 0.13651137594799567,
+      "false_positive_rate": 0.09233347297863427,
+      "prevalence": 0.18831610446137106,
+      "sampled_events": 478,
+      "sampled_events_caught": 201,
+      "median_warning_minutes": 10.0
+    }
+  },
+  "paired_event_recall_change_95_interval": {
+    "adapted_5min": [
+      -0.06791532196096511,
+      0.08866897184691891
+    ],
+    "adapted_native": [
+      -0.06996245386279751,
+      0.0873272019409806
+    ],
+    "adapted_event": [
+      0.03086103521554341,
+      0.15075299020189625
+    ]
+  }
+}

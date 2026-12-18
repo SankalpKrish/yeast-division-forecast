@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yeast forecast accuracy and bias</title>
+<style>
+  body { margin: 0; font-family: var(--font-sans, system-ui, sans-serif); color: var(--foreground, CanvasText); }
+  main { display: grid; gap: 1.35rem; min-width: 0; }
+  h2, h3, p { margin: 0; }
+  h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; }
+  h3 { font-size: 1rem; font-weight: 600; }
+  .minor, small { color: var(--muted-foreground, GrayText); font-size: .83rem; }
+  .section, .subgroup { display: grid; gap: .55rem; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .7rem; }
+  .toolbar > div, label { display: grid; gap: .2rem; }
+  select { font: inherit; font-size: .88rem; max-width: 100%; padding: .38rem .55rem; background: var(--card, Canvas); color: inherit; border: 1px solid var(--border, GrayText); border-radius: var(--radius, 6px); }
+  .stats, .subgroups { display: grid; gap: .8rem; }
+  .stats { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .subgroups { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .stat { padding: .65rem .45rem .35rem 0; border-top: 1px solid var(--border, GrayText); }
+  .value { display: block; font-size: 1.48rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .subgroup { padding-block-start: .6rem; border-top: 1px solid var(--border, GrayText); }
+  .matrix { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; text-align: left; }
+  .matrix th { font-size: .84rem; font-weight: 500; line-height: 1.2; padding: 5px; }
+  .matrix th:first-child { width: 25%; }
+  .matrix td { padding: .45rem .55rem; border-radius: var(--radius, 6px); overflow-wrap: anywhere; }
+  .matrix td span { font-size: .8rem; }
+  .good { background: color-mix(in srgb, var(--chart-1, #307e91) 14%, transparent); }
+  .error { background: color-mix(in srgb, var(--warning, #c66947) 19%, transparent); }
+  .bar-row { display: grid; grid-template-columns: 5.7rem 1fr minmax(4.6rem,auto); gap: .45rem; align-items: center; }
+  .bar-row > span:first-child, .bar-row > span:last-child { font-size: .81rem; }
+  .bar-row > span:last-child { justify-self: end; font-variant-numeric: tabular-nums; }
+  .track { position: relative; background: color-mix(in srgb, var(--foreground, CanvasText) 9%, transparent); height: .52rem; border-radius: .26rem; }
+  .track i { display: block; height: 100%; border-radius: inherit; background: var(--warning, #c66947); }
+  .track i.caught { background: var(--chart-1, #307e91); }
+  .transfer-chart { display: grid; gap: .7rem; }
+  .transfer-pair { display: grid; gap: .3rem; }
+  @media (max-width: 520px) {
+    .subgroups { grid-template-columns: minmax(0,1fr); }
+    .bar-row { grid-template-columns: 5.4rem 1fr minmax(4.3rem,auto); }
+    .stat { padding-inline-end: 0; }
+    .matrix th:first-child { width: 24%; }
+  }
+</style>
+</head>
+<body>
+<main id="yeast-forecast-audit">
+  <section class="section" aria-labelledby="forecast-heading">
+    <div class="toolbar">
+      <div><h2 id="forecast-heading">15-minute yeast forecast</h2><p class="minor" id="sample"></p></div>
+      <label><span class="minor">Model</span><select id="variant">
+        <option value="shuffled">Eight frames · shuffled</option>
+        <option value="ordered">Eight frames · in order</option>
+        <option value="last_frame_score">Newest frame only</option>
+      </select></label>
+    </div>
+    <div class="stats" id="scores" aria-live="polite"></div>
+    <table class="matrix" aria-label="Forecasts compared with annotated outcomes">
+      <thead><tr><th scope="col">Model</th><th scope="col">Event within 15 min</th><th scope="col">No event within 15 min</th></tr></thead>
+      <tbody id="outcomes"></tbody>
+    </table>
+    <p class="minor" id="accuracy-note"></p>
+  </section>
+  <section class="section" aria-labelledby="bias-heading">
+    <div class="toolbar">
+      <h2 id="bias-heading">Errors by cell age and image sharpness</h2>
+      <label><span class="minor">Error rate</span><select id="error-metric">
+        <option value="false_positive_rate">False alarms</option>
+        <option value="recall">Missed event windows</option>
+      </select></label>
+    </div>
+    <div class="subgroups" id="subgroups" aria-live="polite"></div>
+    <p class="minor" id="bias-note"></p>
+  </section>
+  <section class="section" aria-labelledby="transfer-heading" id="transfer" hidden>
+    <h2 id="transfer-heading">Same model and cutoff across labs</h2>
+    <p class="minor" id="transfer-sample"></p>
+    <div class="transfer-chart" id="transfer-bars"></div>
+  </section>
+</main>
+<script type="application/json" id="yeast-audit-data">{"local":{"labels_reconstructed":1200,"false_positive_rate_limit_on_validation":0.1,"window_sampling":"Up to 12 windows sampled uniformly per track","models":{"shuffled":{"cutoff":0.5920756000000001,"validation":{"windows":600,"cell_tracks":50,"tp":18,"fp":52,"fn":53,"tn":477,"accuracy":0.825,"never_alert_accuracy":0.8816666666666667,"precision":0.2571428571428571,"recall":0.2535211267605634,"false_positive_rate":0.09829867674858223,"average_precision":0.26906234017820074,"prevalence":0.11833333333333333,"sampled_events":70,"sampled_events_caught":18,"median_warning_minutes":10.0},"test":{"windows":600,"cell_tracks":50,"tp":45,"fp":112,"fn":40,"tn":403,"accuracy":0.7466666666666667,"never_alert_accuracy":0.8583333333333333,"precision":0.28662420382165604,"recall":0.5294117647058824,"false_positive_rate":0.2174757281553398,"average_precision":0.35970671715490554,"prevalence":0.14166666666666666,"sampled_events":84,"sampled_events_caught":45,"median_warning_minutes":10.0},"test_ranking_lift":{"ap_above_prevalence":0.21804005048823888,"cell_bootstrap_95_interval":[0.13048381927522879,0.32336784936955815]},"validation_age_check":{"boundary":16.0,"lower":{"windows":281,"cell_tracks":48,"tp":14,"fp":35,"fn":23,"tn":209,"accuracy":0.7935943060498221,"never_alert_accuracy":0.8683274021352313,"precision":0.2857142857142857,"recall":0.3783783783783784,"false_positive_rate":0.14344262295081966,"average_precision":0.35151006085850495,"prevalence":0.13167259786476868,"sampled_events":37,"sampled_events_caught":14,"median_warning_minutes":10.0},"higher":{"windows":319,"cell_tracks":39,"tp":4,"fp":17,"fn":30,"tn":268,"accuracy":0.8526645768025078,"never_alert_accuracy":0.8934169278996865,"precision":0.19047619047619047,"recall":0.11764705882352941,"false_positive_rate":0.05964912280701754,"average_precision":0.17181913228149334,"prevalence":0.10658307210031348,"sampled_events":33,"sampled_events_caught":4,"median_warning_minutes":7.5},"gaps":{"recall":{"higher_minus_lower":-0.26073131955484896,"cell_bootstrap_95_interval":[-0.45,-0.04326774306483614]},"false_positive_rate":{"higher_minus_lower":-0.08379350014380213,"cell_bootstrap_95_interval":[-0.15421196131724174,-0.019276414739280875]}}},"subgroups":{"prior_boundaries":{"boundary":16.0,"lower":{"windows":286,"cell_tracks":50,"tp":30,"fp":67,"fn":28,"tn":161,"accuracy":0.6678321678321678,"never_alert_accuracy":0.7972027972027972,"precision":0.30927835051546393,"recall":0.5172413793103449,"false_positive_rate":0.29385964912280704,"average_precision":0.34782511579817144,"prevalence":0.20279720279720279,"sampled_events":57,"sampled_events_caught":30,"median_warning_minutes":10.0},"higher":{"windows":314,"cell_tracks":44,"tp":15,"fp":45,"fn":12,"tn":242,"accuracy":0.8184713375796179,"never_alert_accuracy":0.9140127388535032,"precision":0.25,"recall":0.5555555555555556,"false_positive_rate":0.156794425087108,"average_precision":0.41028346016576706,"prevalence":0.08598726114649681,"sampled_events":27,"sampled_events_caught":15,"median_warning_minutes":10.0},"gaps":{"recall":{"higher_minus_lower":0.03831417624521072,"cell_bootstrap_95_interval":[-0.18433557126966474,0.25143747102994346]},"false_positive_rate":{"higher_minus_lower":-0.13706522403569904,"cell_bootstrap_95_interval":[-0.21479206000219575,-0.06231965068167053]}}},"sharpness":{"boundary":147.11112213134766,"lower":{"windows":300,"cell_tracks":46,"tp":20,"fp":54,"fn":16,"tn":210,"accuracy":0.7666666666666667,"never_alert_accuracy":0.88,"precision":0.2702702702702703,"recall":0.5555555555555556,"false_positive_rate":0.20454545454545456,"average_precision":0.4244806529292393,"prevalence":0.12,"sampled_events":36,"sampled_events_caught":20,"median_warning_minutes":10.0},"higher":{"windows":300,"cell_tracks":45,"tp":25,"fp":58,"fn":24,"tn":193,"accuracy":0.7266666666666667,"never_alert_accuracy":0.8366666666666667,"precision":0.30120481927710846,"recall":0.5102040816326531,"false_positive_rate":0.23107569721115537,"average_precision":0.3266997652231487,"prevalence":0.16333333333333333,"sampled_events":48,"sampled_events_caught":25,"median_warning_minutes":10.0},"gaps":{"recall":{"higher_minus_lower":-0.04535147392290251,"cell_bootstrap_95_interval":[-0.2473897246302907,0.16002439024390233]},"false_positive_rate":{"higher_minus_lower":0.02653024266570081,"cell_bootstrap_95_interval":[-0.05847591822333536,0.11280352335925219]}}}}},"ordered":{"cutoff":0.6971937000000001,"validation":{"windows":600,"cell_tracks":50,"tp":17,"fp":52,"fn":54,"tn":477,"accuracy":0.8233333333333334,"never_alert_accuracy":0.8816666666666667,"precision":0.2463768115942029,"recall":0.23943661971830985,"false_positive_rate":0.09829867674858223,"average_precision":0.24017271500312692,"prevalence":0.11833333333333333,"sampled_events":70,"sampled_events_caught":17,"median_warning_minutes":10.0},"test":{"windows":600,"cell_tracks":50,"tp":34,"fp":81,"fn":51,"tn":434,"accuracy":0.78,"never_alert_accuracy":0.8583333333333333,"precision":0.2956521739130435,"recall":0.4,"false_positive_rate":0.15728155339805824,"average_precision":0.32557492458486315,"prevalence":0.14166666666666666,"sampled_events":84,"sampled_events_caught":34,"median_warning_minutes":10.0},"test_ranking_lift":{"ap_above_prevalence":0.18390825791819648,"cell_bootstrap_95_interval":[0.11222499348433443,0.2765304724159215]},"validation_age_check":{"boundary":16.0,"lower":{"windows":281,"cell_tracks":48,"tp":13,"fp":39,"fn":24,"tn":205,"accuracy":0.7758007117437722,"never_alert_accuracy":0.8683274021352313,"precision":0.25,"recall":0.35135135135135137,"false_positive_rate":0.1598360655737705,"average_precision":0.26795498720217154,"prevalence":0.13167259786476868,"sampled_events":37,"sampled_events_caught":13,"median_warning_minutes":10.0},"higher":{"windows":319,"cell_tracks":39,"tp":4,"fp":13,"fn":30,"tn":272,"accuracy":0.8652037617554859,"never_alert_accuracy":0.8934169278996865,"precision":0.23529411764705882,"recall":0.11764705882352941,"false_positive_rate":0.0456140350877193,"average_precision":0.20624437674541032,"prevalence":0.10658307210031348,"sampled_events":33,"sampled_events_caught":4,"median_warning_minutes":7.5},"gaps":{"recall":{"higher_minus_lower":-0.23370429252782196,"cell_bootstrap_95_interval":[-0.430252606255012,-0.02878246753246758]},"false_positive_rate":{"higher_minus_lower":-0.1142220304860512,"cell_bootstrap_95_interval":[-0.20394153623706845,-0.04195824163789502]}}},"subgroups":{"prior_boundaries":{"boundary":16.0,"lower":{"windows":286,"cell_tracks":50,"tp":22,"fp":50,"fn":36,"tn":178,"accuracy":0.6993006993006993,"never_alert_accuracy":0.7972027972027972,"precision":0.3055555555555556,"recall":0.3793103448275862,"false_positive_rate":0.21929824561403508,"average_precision":0.33611345539361465,"prevalence":0.20279720279720279,"sampled_events":57,"sampled_events_caught":22,"median_warning_minutes":10.0},"higher":{"windows":314,"cell_tracks":44,"tp":12,"fp":31,"fn":15,"tn":256,"accuracy":0.8535031847133758,"never_alert_accuracy":0.9140127388535032,"precision":0.27906976744186046,"recall":0.4444444444444444,"false_positive_rate":0.10801393728222997,"average_precision":0.3307227663802926,"prevalence":0.08598726114649681,"sampled_events":27,"sampled_events_caught":12,"median_warning_minutes":12.5},"gaps":{"recall":{"higher_minus_lower":0.06513409961685823,"cell_bootstrap_95_interval":[-0.14780890804597702,0.2692307692307692]},"false_positive_rate":{"higher_minus_lower":-0.11128430833180511,"cell_bootstrap_95_interval":[-0.1844985115953792,-0.04308781979197941]}}},"sharpness":{"boundary":147.11112213134766,"lower":{"windows":300,"cell_tracks":46,"tp":16,"fp":27,"fn":20,"tn":237,"accuracy":0.8433333333333334,"never_alert_accuracy":0.88,"precision":0.37209302325581395,"recall":0.4444444444444444,"false_positive_rate":0.10227272727272728,"average_precision":0.4232198641669556,"prevalence":0.12,"sampled_events":36,"sampled_events_caught":16,"median_warning_minutes":10.0},"higher":{"windows":300,"cell_tracks":45,"tp":18,"fp":54,"fn":31,"tn":197,"accuracy":0.7166666666666667,"never_alert_accuracy":0.8366666666666667,"precision":0.25,"recall":0.3673469387755102,"false_positive_rate":0.2151394422310757,"average_precision":0.2932693341667194,"prevalence":0.16333333333333333,"sampled_events":48,"sampled_events_caught":18,"median_warning_minutes":10.0},"gaps":{"recall":{"higher_minus_lower":-0.0770975056689342,"cell_bootstrap_95_interval":[-0.3409199057851176,0.20655448717948674]},"false_positive_rate":{"higher_minus_lower":0.11286671495834842,"cell_bootstrap_95_interval":[0.022337107455285162,0.20226794466198914]}}}}},"last_frame_score":{"cutoff":0.5461609000000001,"validation":{"windows":600,"cell_tracks":50,"tp":17,"fp":52,"fn":54,"tn":477,"accuracy":0.8233333333333334,"never_alert_accuracy":0.8816666666666667,"precision":0.2463768115942029,"recall":0.23943661971830985,"false_positive_rate":0.09829867674858223,"average_precision":0.20188502718524692,"prevalence":0.11833333333333333,"sampled_events":70,"sampled_events_caught":17,"median_warning_minutes":10.0},"test":{"windows":600,"cell_tracks":50,"tp":30,"fp":77,"fn":55,"tn":438,"accuracy":0.78,"never_alert_accuracy":0.8583333333333333,"precision":0.2803738317757009,"recall":0.35294117647058826,"false_positive_rate":0.14951456310679612,"average_precision":0.2917376758095035,"prevalence":0.14166666666666666,"sampled_events":84,"sampled_events_caught":30,"median_warning_minutes":10.0},"test_ranking_lift":{"ap_above_prevalence":0.15007100914283683,"cell_bootstrap_95_interval":[0.07158053531067489,0.2480779667263043]},"validation_age_check":{"boundary":16.0,"lower":{"windows":281,"cell_tracks":48,"tp":12,"fp":29,"fn":25,"tn":215,"accuracy":0.8078291814946619,"never_alert_accuracy":0.8683274021352313,"precision":0.2926829268292683,"recall":0.32432432432432434,"false_positive_rate":0.11885245901639344,"average_precision":0.25475108058385887,"prevalence":0.13167259786476868,"sampled_events":37,"sampled_events_caught":12,"median_warning_minutes":10.0},"higher":{"windows":319,"cell_tracks":39,"tp":5,"fp":23,"fn":29,"tn":262,"accuracy":0.8369905956112853,"never_alert_accuracy":0.8934169278996865,"precision":0.17857142857142858,"recall":0.14705882352941177,"false_positive_rate":0.08070175438596491,"average_precision":0.15279317804149,"prevalence":0.10658307210031348,"sampled_events":33,"sampled_events_caught":5,"median_warning_minutes":5.0},"gaps":{"recall":{"higher_minus_lower":-0.17726550079491257,"cell_bootstrap_95_interval":[-0.33182390865133593,-0.02683875477257036]},"false_positive_rate":{"higher_minus_lower":-0.03815070463042852,"cell_bootstrap_95_interval":[-0.10609840787091163,0.03322378791599592]}}},"subgroups":{"prior_boundaries":{"boundary":16.0,"lower":{"windows":286,"cell_tracks":50,"tp":20,"fp":36,"fn":38,"tn":192,"accuracy":0.7412587412587412,"never_alert_accuracy":0.7972027972027972,"precision":0.35714285714285715,"recall":0.3448275862068966,"false_positive_rate":0.15789473684210525,"average_precision":0.3352760486830815,"prevalence":0.20279720279720279,"sampled_events":57,"sampled_events_caught":20,"median_warning_minutes":10.0},"higher":{"windows":314,"cell_tracks":44,"tp":10,"fp":41,"fn":17,"tn":246,"accuracy":0.8152866242038217,"never_alert_accuracy":0.9140127388535032,"precision":0.19607843137254902,"recall":0.37037037037037035,"false_positive_rate":0.14285714285714285,"average_precision":0.268087817952379,"prevalence":0.08598726114649681,"sampled_events":27,"sampled_events_caught":10,"median_warning_minutes":10.0},"gaps":{"recall":{"higher_minus_lower":0.025542784163473775,"cell_bootstrap_95_interval":[-0.18144591448619582,0.23754743833017072]},"false_positive_rate":{"higher_minus_lower":-0.015037593984962405,"cell_bootstrap_95_interval":[-0.08282686435365562,0.04395662274365547]}}},"sharpness":{"boundary":147.11112213134766,"lower":{"windows":300,"cell_tracks":46,"tp":9,"fp":29,"fn":27,"tn":235,"accuracy":0.8133333333333334,"never_alert_accuracy":0.88,"precision":0.23684210526315788,"recall":0.25,"false_positive_rate":0.10984848484848485,"average_precision":0.23432278859235756,"prevalence":0.12,"sampled_events":36,"sampled_events_caught":9,"median_warning_minutes":10.0},"higher":{"windows":300,"cell_tracks":45,"tp":21,"fp":48,"fn":28,"tn":203,"accuracy":0.7466666666666667,"never_alert_accuracy":0.8366666666666667,"precision":0.30434782608695654,"recall":0.42857142857142855,"false_positive_rate":0.19123505976095617,"average_precision":0.3386948132156069,"prevalence":0.16333333333333333,"sampled_events":48,"sampled_events_caught":21,"median_warning_minutes":10.0},"gaps":{"recall":{"higher_minus_lower":0.17857142857142855,"cell_bootstrap_95_interval":[-0.0545586992247212,0.4017234848484848]},"false_positive_rate":{"higher_minus_lower":0.08138657491247132,"cell_bootstrap_95_interval":[0.017072445702519503,0.14716228890081995]}}}}}},"shuffled_versus_last_frame":{"ap_difference":0.06796904134540205,"cell_bootstrap_95_interval":[-0.04103204093709593,0.17432504723157188]},"shuffled_versus_ordered":{"ap_difference":0.034131792570042396,"cell_bootstrap_95_interval":[-0.05685968009693023,0.1248652323177377]}},"transfer":{"dataset":"10.5281/zenodo.7018296 (swain_div_1.zip)","archive_validation":"Original central-directory SHA-256 and ZIP CRC of every annotated MAT member","window_sampling":"Up to 12 sampled uniformly per cell track","cadence_minutes":2.5,"history_minutes":35.0,"horizon_minutes":15.0,"refit_max_abs_saved_score_error":2.9544830359995444e-08,"development_position_diagnostics":{"Pos0_1":{"training_ap":0.8299105209094337,"held_out_ap":0.35547905267335267,"held_out_prevalence":0.1752136752136752,"held_out_windows":468},"Pos20_6":{"training_ap":0.8178973852192202,"held_out_ap":0.32099593391171133,"held_out_prevalence":0.1574074074074074,"held_out_windows":432},"Pos3_3":{"training_ap":0.8250900725001175,"held_out_ap":0.26906234017820074,"held_out_prevalence":0.11833333333333333,"held_out_windows":600},"Pos7_2":{"training_ap":0.8015950606251847,"held_out_ap":0.11570125999194074,"held_out_prevalence":0.0857843137254902,"held_out_windows":408},"Pos8_4":{"training_ap":0.7622653128263521,"held_out_ap":0.32186936819570744,"held_out_prevalence":0.11666666666666667,"held_out_windows":240},"Pos9_5":{"training_ap":0.7696882322465376,"held_out_ap":0.20296879498335063,"held_out_prevalence":0.09166666666666666,"held_out_windows":240}},"cutoff":0.5920756000000001,"position_coverage":{"raw_pos001_1":{"tracks":31,"eligible_windows":5332,"tracks_with_windows":31},"raw_pos002_2":{"tracks":23,"eligible_windows":3956,"tracks_with_windows":23},"raw_pos003_3":{"tracks":32,"eligible_windows":5416,"tracks_with_windows":32}},"swain":{"windows":1032,"cell_tracks":86,"tp":3,"fp":10,"fn":178,"tn":841,"accuracy":0.8178294573643411,"never_alert_accuracy":0.8246124031007752,"precision":0.23076923076923078,"recall":0.016574585635359115,"false_positive_rate":0.011750881316098707,"average_precision":0.19473821277506448,"prevalence":0.1753875968992248,"sampled_events":161,"sampled_events_caught":2,"median_warning_minutes":7.5},"swain_ranking_lift":{"ap_above_prevalence":0.019350615875839666,"cell_bootstrap_95_interval":[-0.006270899243310168,0.06050384127447426]},"by_position":{"raw_pos001_1":{"windows":372,"cell_tracks":31,"tp":3,"fp":8,"fn":63,"tn":298,"accuracy":0.8091397849462365,"never_alert_accuracy":0.8225806451612904,"precision":0.2727272727272727,"recall":0.045454545454545456,"false_positive_rate":0.026143790849673203,"average_precision":0.20902718470663906,"prevalence":0.1774193548387097,"sampled_events":60,"sampled_events_caught":2,"median_warning_minutes":7.5},"raw_pos002_2":{"windows":276,"cell_tracks":23,"tp":0,"fp":1,"fn":43,"tn":232,"accuracy":0.8405797101449275,"never_alert_accuracy":0.8442028985507246,"precision":0.0,"recall":0.0,"false_positive_rate":0.004291845493562232,"average_precision":0.14261489333661834,"prevalence":0.15579710144927536,"sampled_events":37,"sampled_events_caught":0,"median_warning_minutes":null},"raw_pos003_3":{"windows":384,"cell_tracks":32,"tp":0,"fp":1,"fn":72,"tn":311,"accuracy":0.8098958333333334,"never_alert_accuracy":0.8125,"precision":0.0,"recall":0.0,"false_positive_rate":0.003205128205128205,"average_precision":0.23410593454827333,"prevalence":0.1875,"sampled_events":64,"sampled_events_caught":0,"median_warning_minutes":null}}}}</script>
+<script>
+  const data = JSON.parse(document.getElementById('yeast-audit-data').textContent);
+  const root = document.getElementById('yeast-forecast-audit');
+  const el = name => root.querySelector('#' + name);
+  const count = value => value.toLocaleString('en');
+  const pct = value => value == null ? '—' : (100 * value).toFixed(1) + '%';
+  const points = value => (value < 0 ? '−' : '+') + (Math.abs(value) * 100).toFixed(1);
+  const stat = (name, value, detail) =>
+    `<div class="stat"><span class="value">${pct(value)}</span><span>${name}</span><br><small>${detail}</small></div>`;
+  const bar = (title, value, detail, kind) =>
+    `<div class="bar-row"><span>${title}</span><span class="track" aria-hidden="true"><i class="${kind}" style="width:${100 * (value ?? 0)}%"></i></span><span>${pct(value)} <small>${detail}</small></span></div>`;
+
+  function drawLocal() {
+    const model = data.local.models[el('variant').value];
+    const test = model.test;
+    el('sample').textContent = `DetecDiv holdout · ${count(test.windows)} windows · ${count(test.cell_tracks)} cells`;
+    el('scores').innerHTML = stat('Alerts that were right', test.precision, `${test.tp} of ${test.tp + test.fp} alerts`) +
+      stat('Events warned about', test.sampled_events_caught / test.sampled_events, `${test.sampled_events_caught} of ${test.sampled_events} sampled events`) +
+      stat('False-alarm rate', test.false_positive_rate, `${test.fp} of ${test.fp + test.tn} no-event windows`);
+    el('outcomes').innerHTML =
+      `<tr><th scope="row">Alert</th><td class="good"><strong>${test.tp}</strong> <span>correct alerts</span></td><td class="error"><strong>${test.fp}</strong> <span>false alarms</span></td></tr>
+       <tr><th scope="row">No alert</th><td class="error"><strong>${test.fn}</strong> <span>missed windows</span></td><td class="good"><strong>${test.tn}</strong> <span>correct calls</span></td></tr>`;
+    el('accuracy-note').textContent = `Overall window accuracy ${pct(test.accuracy)}. Always staying silent scores ${pct(test.never_alert_accuracy)} and catches zero events. The validation false-alarm rate was ${pct(model.validation.false_positive_rate)}.`;
+    drawSubgroups(model);
+  }
+
+  function drawSubgroups(model) {
+    const metric = el('error-metric').value;
+    const misses = metric === 'recall';
+    el('bias-note').textContent = (misses ? 'Miss rates use windows with an upcoming event.' : 'False-alarm rates use windows with no upcoming event.') +
+      ' The 95% intervals resample cells from the held-out microscope view.';
+    el('subgroups').innerHTML = [
+      ['prior_boundaries', 'Recorded cell age', 'Earlier', 'Later', `Split at ${model.subgroups.prior_boundaries.boundary} prior annotated events`],
+      ['sharpness', 'Image sharpness', 'Lower', 'Higher', 'Split at the test view’s median edge sharpness'],
+    ].map(([field, title, lower, higher, detail]) => {
+      const group = model.subgroups[field];
+      const gap = group.gaps[metric];
+      const bars = [[lower, group.lower], [higher, group.higher]].map(([label, row]) => {
+        const numerator = misses ? row.fn : row.fp;
+        const denominator = numerator + (misses ? row.tp : row.tn);
+        return bar(label, denominator ? numerator / denominator : null, `(${numerator}/${denominator})`, '');
+      }).join('');
+      const delta = misses ? -gap.higher_minus_lower : gap.higher_minus_lower;
+      const ci = misses ? [...gap.cell_bootstrap_95_interval].reverse().map(value => -value) : gap.cell_bootstrap_95_interval;
+      const ageInValidation = model.validation_age_check;
+      const replication = field === 'prior_boundaries' && !misses ?
+        `<small>Validation view &middot; ${pct(ageInValidation.lower.false_positive_rate)} earlier, ${pct(ageInValidation.higher.false_positive_rate)} later</small>` : '';
+      return `<div class="subgroup"><h3>${title}</h3><small>${detail}</small>${bars}
+        <small>${higher} minus ${lower.toLowerCase()} &middot; ${points(delta)} points<br>95% interval ${points(ci[0])} to ${points(ci[1])}</small>${replication}</div>`;
+    }).join('');
+  }
+
+  if (data.transfer) {
+    el('transfer').hidden = false;
+    const local = data.local.models.shuffled.test;
+    const swain = data.transfer.swain;
+    el('transfer-sample').textContent = `Shuffled eight-frame model · ${count(swain.windows)} windows from ${count(swain.cell_tracks)} Swain cells`;
+    const pair = (title, getRate, kind) => `<div class="transfer-pair"><h3>${title}</h3>${bar('DetecDiv', getRate(local), '', kind)}${bar('Swain', getRate(swain), '', kind)}</div>`;
+    el('transfer-bars').innerHTML =
+      pair('Alerts that were right', value => value.precision, 'caught') +
+      pair('Events warned about', value => value.sampled_events_caught / value.sampled_events, 'caught') +
+      pair('False-alarm rate', value => value.false_positive_rate, '');
+  }
+  el('transfer').style.display = data.transfer ? '' : 'none';
+  el('variant').addEventListener('change', drawLocal);
+  el('error-metric').addEventListener('change', drawLocal);
+  drawLocal();
+</script>
+</body>
+</html>

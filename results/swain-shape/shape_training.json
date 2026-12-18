@@ -1,0 +1,13 @@
+{
+  "images": {
+    "training": 568,
+    "validation": 248,
+    "testing": 192
+  },
+  "epoch": 15,
+  "validation_mean_dice": 0.7534951554585387,
+  "test_dice_mother_bud": [
+    0.9251233828811728,
+    0.6365739601279843
+  ]
+}

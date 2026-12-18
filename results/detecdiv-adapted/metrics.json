@@ -1,0 +1,63 @@
+{
+  "splits": {
+    "train": {
+      "clips": 1788,
+      "positive": 235,
+      "positive_fraction": 0.13143176733780762
+    },
+    "validation": {
+      "clips": 600,
+      "positive": 71,
+      "positive_fraction": 0.11833333333333333
+    },
+    "test": {
+      "clips": 600,
+      "positive": 85,
+      "positive_fraction": 0.14166666666666666
+    }
+  },
+  "average_precision": {
+    "adapted_ordered": {
+      "validation_ap": 0.23440933068760594,
+      "test_ap": 0.3229910828122992,
+      "test_ap_by_movie": {
+        "Pos16_7": 0.3229910828122992
+      }
+    }
+  },
+  "embedding_seconds": 609.273444464,
+  "versus_frozen": {
+    "validation": {
+      "ordered": {
+        "delta_ap": -0.005763384315520981,
+        "track_bootstrap_95_percent_interval": [
+          -0.02186505165644977,
+          0.0068597828260143845
+        ]
+      },
+      "shuffled": {
+        "delta_ap": -0.0346530094905948,
+        "track_bootstrap_95_percent_interval": [
+          -0.09672414372510987,
+          0.034041703905902096
+        ]
+      }
+    },
+    "test": {
+      "ordered": {
+        "delta_ap": -0.002583841772563933,
+        "track_bootstrap_95_percent_interval": [
+          -0.013200447144585608,
+          0.011180370340565186
+        ]
+      },
+      "shuffled": {
+        "delta_ap": -0.03671563434260633,
+        "track_bootstrap_95_percent_interval": [
+          -0.1295341217381498,
+          0.05617605281489458
+        ]
+      }
+    }
+  }
+}

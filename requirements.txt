@@ -1,0 +1,5 @@
+numpy
+scipy
+Pillow
+torch
+scikit-learn==1.10.0

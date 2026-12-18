@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swain forecast after causal sequence training</title>
+<style>
+body { margin:0; color:var(--foreground,CanvasText); font-family:var(--font-sans,system-ui,sans-serif); }
+main,section { display:grid; gap:.7rem; }
+main { gap:1.25rem; }
+h2,h3,p { margin:0; }
+h2 { font-size:1.2rem; letter-spacing:-.015em; }
+h3 { font-size:1rem; font-weight:600; }
+.muted { color:var(--muted-foreground,GrayText); font-size:.84rem; }
+.tools { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:.65rem; }
+.tools > div,label { display:grid; gap:.2rem; }
+select { color:inherit; background:var(--card,Canvas); padding:.38rem .5rem; font:inherit; font-size:.85rem; border:1px solid var(--border,GrayText); border-radius:var(--radius,6px); }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; }
+.panel { display:grid; gap:.55rem; padding-top:.55rem; border-top:1px solid var(--border,GrayText); }
+.row { display:grid; grid-template-columns:7.6rem minmax(2rem,1fr) 4.6rem; align-items:center; gap:.38rem; font-size:.83rem; }
+.value { justify-self:end; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.track { height:.55rem; border-radius:1rem; background:color-mix(in srgb,var(--foreground,CanvasText) 9%,transparent); }
+.track span { display:block; height:100%; border-radius:inherit; background:var(--chart-1,#436cc8); }
+.track .prior { background:color-mix(in srgb,var(--foreground,CanvasText) 46%,transparent); }
+.track .train { background:var(--chart-3,#467f64); }
+.scores { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:.87rem; }
+.scores th,.scores td { border-bottom:1px solid var(--border,GrayText); padding:.4rem .3rem; text-align:right; }
+.scores th:first-child { text-align:left; }
+.scores thead th { font-weight:500; }
+@media(max-width:555px) { .grid { grid-template-columns:minmax(0,1fr); } }
+</style>
+</head>
+<body>
+<main>
+<section aria-labelledby="heading">
+<div class="tools"><div><h2 id="heading">15-minute forecast on held-out Swain views</h2><p class="muted" id="sample"></p></div>
+<label><span class="muted">Alert cutoff</span><select id="cutoff">
+<option value="matched_10_percent_false_alarm">Matched false-alarm rate</option>
+<option value="unlabeled_reference_alert_budget">Unlabeled reference cells</option>
+<option value="labeled_reference_false_alarm_budget">Labeled reference cells</option>
+</select></label></div>
+<p class="muted" id="mode-note"></p>
+<div class="grid" id="perf" aria-live="polite"></div>
+</section>
+<section aria-labelledby="generalization"><h2 id="generalization">Training and unseen-view scores</h2>
+<p class="muted">Average precision across three Swain views.</p>
+<table class="scores"><thead><tr><th scope="col">Model</th><th scope="col">Training</th><th scope="col">Unseen</th><th scope="col">Gap</th></tr></thead><tbody id="scores"></tbody></table>
+</section>
+</main>
+<script type="application/json" id="payload">{"generalization":{"sequence":{"training_ap":0.49959126843544466,"heldout_ap":0.44714478647856887},"regularized":{"training_ap":0.49404684626845685,"heldout_ap":0.43990550421820435},"early_stop":{"training_ap":0.485096475827373,"heldout_ap":0.44050703000921},"ensemble":{"training_ap":0.5096257153288287,"heldout_ap":0.45323900520303856}},"matched_10_percent_false_alarm":{"frozen":{"windows":14704,"cell_tracks":86,"tp":413,"fp":1192,"fn":2356,"tn":10743,"accuracy":0.7587051142546246,"never_alert_accuracy":0.811683895538629,"precision":0.2573208722741433,"recall":0.14915131816540267,"false_positive_rate":0.09987431922915795,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":215,"median_warning_minutes":10.0},"sequence":{"windows":14704,"cell_tracks":86,"tp":1091,"fp":1192,"fn":1678,"tn":10743,"accuracy":0.8048150163220892,"never_alert_accuracy":0.811683895538629,"precision":0.47787998247919405,"recall":0.39400505597688695,"false_positive_rate":0.09987431922915795,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":312,"median_warning_minutes":12.5},"regularized":{"windows":14704,"cell_tracks":86,"tp":1038,"fp":1192,"fn":1731,"tn":10743,"accuracy":0.8012105549510338,"never_alert_accuracy":0.811683895538629,"precision":0.4654708520179372,"recall":0.37486457204767065,"false_positive_rate":0.09987431922915795,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":321,"median_warning_minutes":12.5},"early_stop":{"windows":14704,"cell_tracks":86,"tp":1090,"fp":1192,"fn":1679,"tn":10743,"accuracy":0.8047470076169749,"never_alert_accuracy":0.811683895538629,"precision":0.4776511831726556,"recall":0.39364391477067534,"false_positive_rate":0.09987431922915795,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":317,"median_warning_minutes":12.5},"ensemble":{"windows":14704,"cell_tracks":86,"tp":1096,"fp":1192,"fn":1673,"tn":10743,"accuracy":0.8051550598476604,"never_alert_accuracy":0.811683895538629,"precision":0.479020979020979,"recall":0.3958107620079451,"false_positive_rate":0.09987431922915795,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":321,"median_warning_minutes":12.5}},"unlabeled_reference_alert_budget":{"frozen":{"windows":14704,"cell_tracks":86,"tp":378,"fp":1102,"fn":2391,"tn":10833,"accuracy":0.7624455930359086,"never_alert_accuracy":0.811683895538629,"precision":0.2554054054054054,"recall":0.13651137594799567,"false_positive_rate":0.09233347297863427,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":201,"median_warning_minutes":10.0},"sequence":{"windows":14704,"cell_tracks":86,"tp":706,"fp":657,"fn":2063,"tn":11278,"accuracy":0.8150163220892275,"never_alert_accuracy":0.811683895538629,"precision":0.5179750550256786,"recall":0.2549656915854099,"false_positive_rate":0.05504817762882279,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":232,"median_warning_minutes":12.5},"regularized":{"windows":14704,"cell_tracks":86,"tp":593,"fp":539,"fn":2176,"tn":11396,"accuracy":0.8153563656147987,"never_alert_accuracy":0.811683895538629,"precision":0.523851590106007,"recall":0.21415673528349585,"false_positive_rate":0.04516129032258064,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":212,"median_warning_minutes":12.5},"early_stop":{"windows":14704,"cell_tracks":86,"tp":689,"fp":660,"fn":2080,"tn":11275,"accuracy":0.8136561479869423,"never_alert_accuracy":0.811683895538629,"precision":0.5107487027427724,"recall":0.24882629107981222,"false_positive_rate":0.055299539170506916,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":236,"median_warning_minutes":12.5},"ensemble":{"windows":14704,"cell_tracks":86,"tp":664,"fp":606,"fn":2105,"tn":11329,"accuracy":0.8156284004352558,"never_alert_accuracy":0.811683895538629,"precision":0.5228346456692914,"recall":0.23979776092452149,"false_positive_rate":0.05077503142019271,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":222,"median_warning_minutes":12.5}},"labeled_reference_false_alarm_budget":{"sequence":{"windows":14704,"cell_tracks":86,"tp":1134,"fp":1324,"fn":1635,"tn":10611,"accuracy":0.7987622415669206,"never_alert_accuracy":0.811683895538629,"precision":0.4613506916192026,"recall":0.409534127843987,"false_positive_rate":0.11093422706325932,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":324,"median_warning_minutes":12.5},"regularized":{"windows":14704,"cell_tracks":86,"tp":997,"fp":1133,"fn":1772,"tn":10802,"accuracy":0.8024347116430903,"never_alert_accuracy":0.811683895538629,"precision":0.468075117370892,"recall":0.36005778259299387,"false_positive_rate":0.09493087557603687,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":308,"median_warning_minutes":12.5},"early_stop":{"windows":14704,"cell_tracks":86,"tp":1144,"fp":1278,"fn":1625,"tn":10657,"accuracy":0.8025707290533188,"never_alert_accuracy":0.811683895538629,"precision":0.47233691164327,"recall":0.4131455399061033,"false_positive_rate":0.10708001675743611,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":328,"median_warning_minutes":12.5},"ensemble":{"windows":14704,"cell_tracks":86,"tp":1081,"fp":1228,"fn":1688,"tn":10707,"accuracy":0.8016866158868335,"never_alert_accuracy":0.811683895538629,"precision":0.4681680381117367,"recall":0.39039364391477066,"false_positive_rate":0.10289065772936741,"prevalence":0.18831610446137106,"sampled_events":478,"sampled_events_caught":314,"median_warning_minutes":12.5}}}</script>
+<script>
+const r=JSON.parse(document.getElementById('payload').textContent),el=id=>document.getElementById(id);
+const models=[['frozen','Previous event model'],['sequence','Sequence'],['regularized','Stronger augmentation'],['early_stop','Early stopping'],['ensemble','Ensemble']];
+const percent=n=>(100*n).toFixed(1)+'%';
+function panel(title,bars){return `<div class="panel"><h3>${title}</h3>${bars.join('')}</div>`;}
+function bar(k,v,label,value){return `<div class="row"><span>${v}</span><span class="track" aria-hidden="true"><span class="${k==='frozen'?'prior':''}" style="width:${100*value}%"></span></span><span class="value">${label}</span></div>`;}
+function draw(){
+ const mode=el('cutoff').value, data=r[mode], entries=models.filter(([key])=>key in data);
+ const sample=data.sequence;
+ el('sample').textContent=`${sample.sampled_events.toLocaleString()} events · ${sample.windows.toLocaleString()} forecast windows · ${sample.cell_tracks} cells`;
+ const descriptions={matched_10_percent_false_alarm:'Retrospective comparison at the same 10% false-alarm rate.',unlabeled_reference_alert_budget:'Cutoffs set on separate cells using only their image scores.',labeled_reference_false_alarm_budget:'Cutoffs set on separate annotated cells to target a 10% false-alarm rate.'};
+ el('mode-note').textContent=descriptions[mode];
+ el('perf').innerHTML=panel('Distinct events warned about',entries.map(([k,v])=>bar(k,v,`${data[k].sampled_events_caught}/${sample.sampled_events}`,data[k].sampled_events_caught/sample.sampled_events)))+
+ panel('Alerts that were right',entries.map(([k,v])=>bar(k,v,percent(data[k].precision),data[k].precision)))+
+ (mode!=='matched_10_percent_false_alarm'?panel('False alarms',entries.map(([k,v])=>bar(k,v,percent(data[k].false_positive_rate),data[k].false_positive_rate))):'');
+}
+el('scores').innerHTML=models.filter(([key])=>key in r.generalization).map(([key,title])=>{
+ const g=r.generalization[key]; return `<tr><th scope="row">${title}</th><td>${g.training_ap.toFixed(3)}</td><td>${g.heldout_ap.toFixed(3)}</td><td>${(g.training_ap-g.heldout_ap).toFixed(3)}</td></tr>`;
+}).join('');
+el('cutoff').addEventListener('change',draw);draw();
+</script>
+</body>
+</html>

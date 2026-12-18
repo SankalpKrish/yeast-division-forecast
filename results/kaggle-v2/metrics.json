@@ -1,0 +1,120 @@
+{
+  "splits": {
+    "train": {
+      "clips": 448,
+      "positive": 38,
+      "positive_fraction": 0.08482142857142858
+    },
+    "validation": {
+      "clips": 112,
+      "positive": 9,
+      "positive_fraction": 0.08035714285714286
+    },
+    "test": {
+      "clips": 224,
+      "positive": 18,
+      "positive_fraction": 0.08035714285714286
+    }
+  },
+  "average_precision": {
+    "morphology": {
+      "validation_ap": 0.11268018268168867,
+      "test_ap": 0.10251866071064286,
+      "test_ap_by_movie": {
+        "MIA_KC_htb1_mCitrine_flu_control_labeled/Position_1": 0.08936180841445845,
+        "MIA_KC_htb1_mCitrine_flu_control_labeled/Position_3": 0.2215366884469324
+      }
+    },
+    "ordered": {
+      "validation_ap": 0.13397675279132068,
+      "test_ap": 0.0922183370643439,
+      "test_ap_by_movie": {
+        "MIA_KC_htb1_mCitrine_flu_control_labeled/Position_1": 0.0762755053791238,
+        "MIA_KC_htb1_mCitrine_flu_control_labeled/Position_3": 0.12052041197265997
+      }
+    },
+    "shuffled": {
+      "validation_ap": 0.10607831337981748,
+      "test_ap": 0.11429572584032593,
+      "test_ap_by_movie": {
+        "MIA_KC_htb1_mCitrine_flu_control_labeled/Position_1": 0.10886320686911041,
+        "MIA_KC_htb1_mCitrine_flu_control_labeled/Position_3": 0.13009078403750676
+      }
+    },
+    "last_frame": {
+      "validation_ap": 0.08199519083670724,
+      "test_ap": 0.15921788115247515,
+      "test_ap_by_movie": {
+        "MIA_KC_htb1_mCitrine_flu_control_labeled/Position_1": 0.2132389190856933,
+        "MIA_KC_htb1_mCitrine_flu_control_labeled/Position_3": 0.16403393791081147
+      }
+    }
+  },
+  "settings": {
+    "horizon_minutes": 15,
+    "frames": 8,
+    "image_size": 112,
+    "clips_per_movie": 112,
+    "seed": 41,
+    "checkpoint": "MCG-NJU/videomae-base",
+    "device": "cpu"
+  },
+  "movies": {
+    "MIA_KC_htb1_mCitrine_flu_control_labeled/Position_1": {
+      "split": "test",
+      "seconds_per_frame": 180.43,
+      "eligible": 2671,
+      "eligible_positive": 227,
+      "sampled": 112,
+      "sampled_positive": 8
+    },
+    "MIA_KC_htb1_mCitrine_flu_control_labeled/Position_3": {
+      "split": "test",
+      "seconds_per_frame": 180.43,
+      "eligible": 1648,
+      "eligible_positive": 130,
+      "sampled": 112,
+      "sampled_positive": 10
+    },
+    "MIA_KC_htb1_mCitrine_labeled/Position_2": {
+      "split": "train",
+      "seconds_per_frame": 180.0,
+      "eligible": 752,
+      "eligible_positive": 70,
+      "sampled": 112,
+      "sampled_positive": 9
+    },
+    "MIA_KC_htb1_mCitrine_labeled/Position_3": {
+      "split": "train",
+      "seconds_per_frame": 180.0,
+      "eligible": 1108,
+      "eligible_positive": 102,
+      "sampled": 112,
+      "sampled_positive": 12
+    },
+    "MIA_KC_htb1_mCitrine_labeled/Position_4": {
+      "split": "train",
+      "seconds_per_frame": 180.0,
+      "eligible": 1884,
+      "eligible_positive": 169,
+      "sampled": 112,
+      "sampled_positive": 11
+    },
+    "MIA_KC_htb1_mCitrine_labeled/Position_5": {
+      "split": "train",
+      "seconds_per_frame": 180.0,
+      "eligible": 1537,
+      "eligible_positive": 131,
+      "sampled": 112,
+      "sampled_positive": 6
+    },
+    "MIA_KC_htb1_mCitrine_labeled/Position_8": {
+      "split": "validation",
+      "seconds_per_frame": 180.0,
+      "eligible": 1698,
+      "eligible_positive": 148,
+      "sampled": 112,
+      "sampled_positive": 9
+    }
+  }
+}

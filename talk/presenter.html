@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presenter notes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#162f2b;background:#f8f7f1;font:21px/1.5 system-ui;display:grid;grid-template-rows:auto 1fr auto;height:100dvh}
+header,footer{display:flex;gap:10px;align-items:center;background:#133d36;color:white;padding:14px 4%;font:16px system-ui}
+header span,footer span{flex:1}
+button{background:transparent;color:inherit;border:1px solid #7aa79d;border-radius:5px;padding:8px 12px;font:inherit;cursor:pointer}
+button:hover{background:#256455}button:disabled{opacity:.45}
+main{overflow:auto;padding:0 5% 2em}
+h1{font:normal 1.75em/1.12 Georgia;margin:.8em 0}
+p{margin:.85em 0}strong,summary{color:#126354}
+summary{font-weight:bold;cursor:pointer;padding:.55em 0}
+details{border-top:1px solid #cedbd6}
+footer span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cue{font-size:.86em;background:#e6eee8;border-left:4px solid #267257;padding:.65em .85em;color:#245748;font-style:italic}
+</style>
+<header><span id="position">Presenter notes</span><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></header>
+<main id="copy" tabindex="0">Open the presentation and press N.</main>
+<footer><button id="prev">← Back</button><span id="nextTitle"></span><button id="next">Next →</button></footer>
+<script>
+let size=21
+function resize(delta){
+ size=Math.max(15,Math.min(36,size+delta))
+ document.body.style.fontSize=size+'px'
+}
+smaller.onclick=()=>resize(-2)
+larger.onclick=()=>resize(2)
+function change(delta){
+ if(opener&&!opener.closed)opener.go(delta)
+}
+prev.onclick=()=>change(-1)
+next.onclick=()=>change(1)
+onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  change(e.key==='ArrowLeft'?-1:1)
+ }
+}
+function renderNotes(index,pages){
+ const [title,,...lines]=pages[index]
+ document.title='Notes · '+title
+ document.getElementById('position').textContent='Slide '+(index+1)+' of '+pages.length
+ prev.disabled=index===0
+ next.disabled=index===pages.length-1
+ nextTitle.textContent=next.disabled?'End of presentation':'Up next · '+pages[index+1][0]
+ const area=document.getElementById('copy')
+ area.replaceChildren()
+ const heading=document.createElement('h1')
+ heading.textContent=title
+ area.append(heading)
+ let section=area
+ for(const line of lines){
+  if(line.startsWith('## ')){
+   section=document.createElement('details')
+   section.open=line==='## Walkthrough'
+   const summary=document.createElement('summary')
+   summary.textContent=line.slice(3)
+   section.append(summary)
+   area.append(section)
+  }else if(line.trim()){
+   const paragraph=document.createElement('p')
+   if(line.startsWith('[')&&line.endsWith(']')){
+    paragraph.className='cue'
+    paragraph.textContent=line.slice(1,-1)
+    section.append(paragraph)
+    continue
+   }
+   line.split('**').forEach((text,i)=>{
+    if(i%2===0)return paragraph.append(text)
+    const bold=document.createElement('strong')
+    bold.textContent=text
+    paragraph.append(bold)
+   })
+   section.append(paragraph)
+  }
+ }
+ area.scrollTop=0
+}
+if(opener&&!opener.closed)opener.syncNotes?.(window)
+</script></html>

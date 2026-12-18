@@ -1,0 +1,12 @@
+{
+  "variant": "early_stop",
+  "epochs": 20,
+  "selected_epoch_by_validation_average_precision": 20,
+  "selected_epoch_validation_average_precision": 0.5585993354540508,
+  "training_cells": 66,
+  "validation_cells": 20,
+  "training_rows": 11301,
+  "validation_rows": 3403,
+  "loss_note": "Train and validation losses are the same combined multi-task objective, measured without augmentation on the EMA model after each epoch.",
+  "selection_note": "The checkpoint epoch is selected by validation average precision at epochs 6, 9, 12, 15, 18, and 20, matching the frozen early-stop model recipe."
+}

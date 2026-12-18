@@ -1,0 +1,146 @@
+{
+  "dataset": "10.5281/zenodo.7018296 (swain_div_1.zip)",
+  "archive_validation": "Original central-directory SHA-256 and ZIP CRC of every annotated MAT member",
+  "window_sampling": "Up to 12 sampled uniformly per cell track",
+  "cadence_minutes": 2.5,
+  "history_minutes": 35.0,
+  "horizon_minutes": 15.0,
+  "refit_max_abs_saved_score_error": 2.9544830359995444e-08,
+  "development_position_diagnostics": {
+    "Pos0_1": {
+      "training_ap": 0.8299105209094337,
+      "held_out_ap": 0.35547905267335267,
+      "held_out_prevalence": 0.1752136752136752,
+      "held_out_windows": 468
+    },
+    "Pos20_6": {
+      "training_ap": 0.8178973852192202,
+      "held_out_ap": 0.32099593391171133,
+      "held_out_prevalence": 0.1574074074074074,
+      "held_out_windows": 432
+    },
+    "Pos3_3": {
+      "training_ap": 0.8250900725001175,
+      "held_out_ap": 0.26906234017820074,
+      "held_out_prevalence": 0.11833333333333333,
+      "held_out_windows": 600
+    },
+    "Pos7_2": {
+      "training_ap": 0.8015950606251847,
+      "held_out_ap": 0.11570125999194074,
+      "held_out_prevalence": 0.0857843137254902,
+      "held_out_windows": 408
+    },
+    "Pos8_4": {
+      "training_ap": 0.7622653128263521,
+      "held_out_ap": 0.32186936819570744,
+      "held_out_prevalence": 0.11666666666666667,
+      "held_out_windows": 240
+    },
+    "Pos9_5": {
+      "training_ap": 0.7696882322465376,
+      "held_out_ap": 0.20296879498335063,
+      "held_out_prevalence": 0.09166666666666666,
+      "held_out_windows": 240
+    }
+  },
+  "cutoff": 0.5920756000000001,
+  "position_coverage": {
+    "raw_pos001_1": {
+      "tracks": 31,
+      "eligible_windows": 5332,
+      "tracks_with_windows": 31
+    },
+    "raw_pos002_2": {
+      "tracks": 23,
+      "eligible_windows": 3956,
+      "tracks_with_windows": 23
+    },
+    "raw_pos003_3": {
+      "tracks": 32,
+      "eligible_windows": 5416,
+      "tracks_with_windows": 32
+    }
+  },
+  "swain": {
+    "windows": 1032,
+    "cell_tracks": 86,
+    "tp": 3,
+    "fp": 10,
+    "fn": 178,
+    "tn": 841,
+    "accuracy": 0.8178294573643411,
+    "never_alert_accuracy": 0.8246124031007752,
+    "precision": 0.23076923076923078,
+    "recall": 0.016574585635359115,
+    "false_positive_rate": 0.011750881316098707,
+    "average_precision": 0.19473821277506448,
+    "prevalence": 0.1753875968992248,
+    "sampled_events": 161,
+    "sampled_events_caught": 2,
+    "median_warning_minutes": 7.5
+  },
+  "swain_ranking_lift": {
+    "ap_above_prevalence": 0.019350615875839666,
+    "cell_bootstrap_95_interval": [
+      -0.006270899243310168,
+      0.06050384127447426
+    ]
+  },
+  "by_position": {
+    "raw_pos001_1": {
+      "windows": 372,
+      "cell_tracks": 31,
+      "tp": 3,
+      "fp": 8,
+      "fn": 63,
+      "tn": 298,
+      "accuracy": 0.8091397849462365,
+      "never_alert_accuracy": 0.8225806451612904,
+      "precision": 0.2727272727272727,
+      "recall": 0.045454545454545456,
+      "false_positive_rate": 0.026143790849673203,
+      "average_precision": 0.20902718470663906,
+      "prevalence": 0.1774193548387097,
+      "sampled_events": 60,
+      "sampled_events_caught": 2,
+      "median_warning_minutes": 7.5
+    },
+    "raw_pos002_2": {
+      "windows": 276,
+      "cell_tracks": 23,
+      "tp": 0,
+      "fp": 1,
+      "fn": 43,
+      "tn": 232,
+      "accuracy": 0.8405797101449275,
+      "never_alert_accuracy": 0.8442028985507246,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.004291845493562232,
+      "average_precision": 0.14261489333661834,
+      "prevalence": 0.15579710144927536,
+      "sampled_events": 37,
+      "sampled_events_caught": 0,
+      "median_warning_minutes": null
+    },
+    "raw_pos003_3": {
+      "windows": 384,
+      "cell_tracks": 32,
+      "tp": 0,
+      "fp": 1,
+      "fn": 72,
+      "tn": 311,
+      "accuracy": 0.8098958333333334,
+      "never_alert_accuracy": 0.8125,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.003205128205128205,
+      "average_precision": 0.23410593454827333,
+      "prevalence": 0.1875,
+      "sampled_events": 64,
+      "sampled_events_caught": 0,
+      "median_warning_minutes": null
+    }
+  }
+}

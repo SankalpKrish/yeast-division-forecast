@@ -1,0 +1,16 @@
+{
+  "checkpoint": "MCG-NJU/videomae-base",
+  "device": "cpu",
+  "encoder_layers_updated": 1,
+  "trainable_parameters": 7087104,
+  "encoder_parameters": 86227200,
+  "training_clips": 768,
+  "validation_clips": 64,
+  "batch_size": 8,
+  "optimizer_steps": 96,
+  "learning_rate": 1e-05,
+  "requested_tube_mask_fraction": 0.9,
+  "training_seconds": 120.75643109099929,
+  "validation_reconstruction_mse_before": 1.0172186344861984,
+  "validation_reconstruction_mse_after": 0.929463230073452
+}
